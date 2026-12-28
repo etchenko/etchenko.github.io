@@ -1,13 +1,9 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-import { ProjectsComponent } from './projects/projects.component';
-import { ResearchComponent } from './research/research.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'home', pathMatch: 'full' }, //default route
-  { path: 'home', component: HomeComponent },
-  { path: 'research', component: ResearchComponent},
-  { path: 'projects', component: ProjectsComponent},
+  { path: '', component: HomeComponent, pathMatch: 'full' },
+  { path: 'home', redirectTo: '', pathMatch: 'full' },
   /*{
     path: 'product/:id', component: ProductComponent,
     children: [
@@ -23,5 +19,5 @@ export const routes: Routes = [
     ]
   },
   { path: 'contact', component: ContactComponent },*/
-  { path: '**', component: HomeComponent }
+  { path: '**', redirectTo: '' }
 ];

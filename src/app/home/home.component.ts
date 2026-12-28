@@ -4,7 +4,33 @@ import { CommonModule, NgFor } from '@angular/common';
 import { IconModule } from '../icon/icon.module';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faFileAlt, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faFileAlt, faEnvelope, faBriefcase, faFlask, faGraduationCap, IconDefinition } from '@fortawesome/free-solid-svg-icons';
+
+type CvItem = {
+  icon: IconDefinition;
+  dates: string;
+  location?: string;
+  role: string;
+  org: string;
+  description?: string;
+  current?: boolean;
+};
+
+type CompactSection = {
+  id: string;
+  title: string;
+  items: { date: string; title: string; detail?: string }[];
+};
+
+type Publication = {
+  type: 'Preprint' | 'Paper' | 'Poster' | 'Talk';
+  date: string;
+  title: string;
+  authors?: string[];
+  venue: string;
+  note?: string;
+  link?: { label: string; href: string };
+};
 
 @Component({
   selector: 'app-home',
@@ -14,77 +40,161 @@ import { faFileAlt, faEnvelope } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-  private readonly currentYear = new Date().getFullYear();
-
-  heroTitle = "Master's Student in Statistics";
-  heroSubtitle = 'Focused on causal inference, uncertainty quantification, and trustworthy machine learning.';
+  heroTitle = 'MSc Statistics';
+  heroSubtitle = 'ETH Zürich';
 
   about = [
-    "Hi! I'm Elijah Tamarchenko, an MSc student in Statistics at ETH Zurich.",
-    "I am interested in causal inference, uncertainty quantification, and trustworthy machine learning.",
-    "My undergraduate thesis developed a procedure that performs covariate selection and treatment effect estimation in a single step.",
-    "I graduated from Williams College in 2023 with a B.A. in Computer Science and Statistics and a minor in Cognitive Science.",
-    "I also worked for 2 years as a software engineer at Intersystems"
+    "I'm an MSc student in Statistics at ETH Zürich, interested in causal inference for health research, especially longitudinal and time-to-event outcomes. Many causal results in medicine rest on assumptions that only partly hold: the causal graph is rarely known, similar patients tend to receive similar treatments, and study populations often differ from the patients who are eventually treated. I want to develop methods that are explicit about how much can be learned in these settings, and about which plausible assumptions would let us learn more.",
+    "At ETH, I've worked with Dr. Olga Demler on the limits of survival prediction under competing risks. I'm also interested in using data to understand social problems, which I currently pursue at NADEL by analyzing how Swiss NGOs influence public perception. Before ETH, I wrote my undergraduate thesis on causal inference in unknown causal graphs with Prof. Rohit Bhattacharya at Williams College, then spent two years as a software engineer at InterSystems working with health data. Outside of research, I enjoy cycling, hiking, and reading."
   ];
 
-  timeline = [
+  cvSections: { id: string; title: string; items: CvItem[] }[] = [
     {
-      date: '2025–Present',
-      startYear: 2025,
-      endYear: this.currentYear,
-      title: 'MSc in Statistics',
-      badge: 'Education',
-      subtitle: 'ETH Zurich',
-      description: 'Graduate study focused on causal inference and uncertainty quantification.',
-      current: true
+      id: 'experience',
+      title: 'Experience',
+      items: [
+        {
+          icon: faFlask,
+          dates: 'Jul 2026 – Present',
+          location: 'Zürich',
+          role: 'Graduate Research Assistant, Development Economics',
+          org: 'NADEL, ETH Zürich',
+          description: 'Analysis of NGO communication to donors.',
+          current: true
+        },
+        {
+          icon: faFlask,
+          dates: 'Feb 2026 – Aug 2026',
+          location: 'Zürich',
+          role: 'Semester Research Project',
+          org: 'Biomedical Informatics Lab, ETH Zürich',
+          description: 'Evaluating survival models under competing risks.'
+        },
+        {
+          icon: faBriefcase,
+          dates: 'Jul 2023 – Jun 2025',
+          location: 'USA',
+          role: 'Software Developer',
+          org: 'InterSystems Corporation',
+          description: 'Open-source software for health data.'
+        },
+        {
+          icon: faFlask,
+          dates: 'May 2022 – Jun 2023',
+          location: 'USA',
+          role: 'Research Assistant',
+          org: 'Department of Computer Science, Williams College',
+          description: 'Covariate selection in unknown causal graphs.'
+        },
+        {
+          icon: faBriefcase,
+          dates: 'May 2021 – Sep 2021',
+          location: 'USA',
+          role: 'Machine Learning Engineer Intern',
+          org: 'OneMarketData LLC',
+          description: 'Forecasting models for market data.'
+        }
+      ]
     },
     {
-      date: '2023–2025',
-      startYear: 2023,
-      endYear: 2025,
-      title: 'Software Engineer',
-      badge: 'Industry',
-      subtitle: 'Intersystems',
-      description: 'Built and shipped production features in a collaborative engineering environment.'
-    },
-    {
-      date: '2023',
-      startYear: 2023,
-      endYear: 2023,
-      title: 'Undergraduate Thesis',
-      badge: 'Research',
-      subtitle: 'Williams College',
-      description: 'Developed a single-step method for covariate selection and causal effect inference under unknown graph structure.',
-      link: '/assets/Elijah_Tamarchenko_Thesis.pdf',
-      linkText: 'Thesis PDF'
-    },
-    {
-      date: '2019–2023',
-      startYear: 2019,
-      endYear: 2023,
-      title: 'BA Statistics and Computer Science',
-      badge: 'Education',
-      subtitle: 'Williams College',
-      description: 'Graduated with Highest Honors.'
+      id: 'education',
+      title: 'Education',
+      items: [
+        {
+          icon: faGraduationCap,
+          dates: 'Sep 2025 – Present',
+          location: 'Zürich',
+          role: 'MSc Statistics',
+          org: 'ETH Zürich',
+          description: 'Expected completion: Spring 2027.',
+          current: true
+        },
+        {
+          icon: faGraduationCap,
+          dates: 'Sep 2019 – Jun 2023',
+          location: 'USA',
+          role: 'B.A. Computer Science & Statistics',
+          org: 'Williams College',
+          description: 'Highest Honors. Thesis advised by Prof. Rohit Bhattacharya.'
+        },
+        {
+          icon: faGraduationCap,
+          dates: 'Spring 2022',
+          location: 'Budapest',
+          role: 'Exchange Semester',
+          org: 'AIT Budapest'
+        }
+      ]
     }
   ];
 
-  projects = [
+  teaching: CompactSection = {
+    id: 'teaching',
+    title: 'Teaching',
+    items: [
+      { date: '2022–23', title: 'Statistics TA, Williams College', detail: 'Statistical Learning and Data Mining · Regression Theory and Applications' },
+      { date: '2020–21', title: 'Computer Science TA, Williams College', detail: 'Algorithm Analysis · Computer Organization · Data Structures' }
+    ]
+  };
+
+  awards: CompactSection = {
+    id: 'awards',
+    title: 'Awards & Competitions',
+    items: [
+      { date: 'Mar 2026', title: '2nd Place, SkillCorner Hackathon' },
+      { date: 'Nov 2025', title: '1st Place, Cycling Hack Zürich' },
+      { date: 'Feb 2025', title: '1st Place, InterSystems Hackathon' },
+      { date: 'Jun 2023', title: 'Sam Goldberg Colloquium Prize, Williams' },
+      { date: '2019–23', title: 'V-Nee Yeh 1981 Scholarship (full scholarship)' },
+      { date: '2019', title: 'QuestBridge Scholar · National Merit Scholar' }
+    ]
+  };
+
+  service: CompactSection = {
+    id: 'service',
+    title: 'Service',
+    items: [
+      { date: 'Since 2026', title: 'Board Member, Ethics Forum, ETH Zürich' },
+      { date: '2019–23', title: 'Co-President, Williams Secular Club' },
+      { date: '2017–19', title: 'Volunteer Chess Tutor, Elting Memorial Library, New Paltz, NY' }
+    ]
+  };
+
+  /** Left column: Experience + Teaching. Right column: Education + Awards + Service. */
+  columns = [
+    { cv: this.cvSections[0], compact: [this.teaching] },
+    { cv: this.cvSections[1], compact: [this.awards, this.service] }
+  ];
+
+  readonly me = 'E. Tamarchenko';
+
+  publications: Publication[] = [
     {
-      title: '2022 Research Abstract Classification',
-      description: 'Compared the performance of LSTM and transformer models for classifying research papers from abstracts, achieving 92% accuracy through fine-tuning.'
+      type: 'Preprint',
+      date: '2026',
+      title: 'Attainable AUROC for Prognostic Models with Competing Events',
+      authors: [this.me, 'A. Kerekes', 'O. Demler'],
+      venue: 'Manuscript in preparation'
     },
     {
-      title: '2022 Evolution Simulator',
-      description: 'Built a program that simulates natural selection and evolution through the reproduction of simple dot organisms over many generations, enabling analysis of organism behavior.'
+      type: 'Poster',
+      date: 'May 2023',
+      title: 'Differentiable Covariate Selection for Backdoor Adjustment',
+      venue: 'American Causal Inference Conference (ACIC), Austin'
     },
     {
-      title: '2021 Analysis of School Funding on Student Achievement',
-      description: 'Conducted a causal machine learning analysis of school funding and student proficiency, finding that funding decreases can account for about 18,000 Massachusetts students being deemed not academically proficient.'
+      type: 'Talk',
+      date: 'May 2023',
+      title: 'Combining Optimal Adjustment Set Selection and Post-Selection Inference in Unknown Causal Graphs',
+      venue: 'Computer Science Colloquium, Williams College',
+      link: { label: 'Thesis PDF', href: '/assets/Elijah_Tamarchenko_Thesis.pdf' }
     },
     {
-      title: '2020–2021 Williams Students Online',
-      description: 'Implemented a professor review feature on the student website used by more than 2,000 students.'
+      type: 'Talk',
+      date: 'Mar 2023',
+      title: 'Predicting Movie Ratings using Supervised Latent Dirichlet Allocation Models',
+      venue: 'Statistics Colloquium, Williams College',
+      note: 'Awarded the Sam Goldberg Colloquium Prize'
     }
   ];
 
@@ -94,50 +204,4 @@ export class HomeComponent {
     { link: 'mailto:etchenko@pm.me', icon: faEnvelope, label: 'Email Elijah' },
     { link: '/assets/ElijahTamarchenkoCV.pdf', icon: faFileAlt, label: 'Curriculum vitae PDF' }
   ];
-
-  getConnectorLeft(item: { startYear?: number; endYear?: number }): string {
-    if (item.startYear === undefined || item.endYear === undefined) {
-      return '50%';
-    }
-
-    const years = this.timeline
-      .flatMap((entry) => [entry.startYear, entry.endYear])
-      .filter((year): year is number => year !== undefined);
-
-    const minYear = Math.min(...years);
-    const maxYear = Math.max(...years);
-
-    if (maxYear === minYear) {
-      return '50%';
-    }
-
-    const midpoint = (item.startYear + item.endYear) / 2;
-    const ratio = (midpoint - minYear) / (maxYear - minYear);
-    const clampedRatio = Math.min(0.88, Math.max(0.12, ratio));
-    return `${clampedRatio * 100}%`;
-  }
-
-  get orderedTimeline() {
-    return [...this.timeline].sort((first, second) => {
-      const firstStart = first.startYear ?? 0;
-      const secondStart = second.startYear ?? 0;
-
-      if (firstStart !== secondStart) {
-        return firstStart - secondStart;
-      }
-
-      const firstEnd = first.endYear ?? firstStart;
-      const secondEnd = second.endYear ?? secondStart;
-      return firstEnd - secondEnd;
-    });
-  }
-
-  isTimelineItemAbove(index: number): boolean {
-    const currentIndex = this.orderedTimeline.findIndex((item) => item.current);
-    if (currentIndex === -1) {
-      return index % 2 === 0;
-    }
-
-    return Math.abs(index - currentIndex) % 2 === 0;
-  }
 }

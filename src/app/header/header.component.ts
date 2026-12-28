@@ -1,6 +1,6 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, PLATFORM_ID, ViewChild, inject } from '@angular/core';
 import { MaterialModule } from '../material/material.module';
-import { NgFor } from '@angular/common';
+import { NgFor, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-header',
@@ -14,8 +14,8 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
 
   links = [
     { link: '/#about', text: 'About' },
-    { link: '/#timeline', text: 'Timeline' },
-    { link: '/#projects', text: 'Projects' },
+    { link: '/#experience', text: 'Experience' },
+    { link: '/#publications', text: 'Publications' },
   ];
 
   reducedMotion = false;
@@ -37,13 +37,20 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     this.drawSimulation();
   };
 
-  constructor() { }
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   ngAfterViewInit(): void {
+    if (!this.isBrowser) {
+      return;
+    }
     this.initializeSimulation();
   }
 
   ngOnDestroy(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
     if (this.animationFrameId !== undefined) {
       cancelAnimationFrame(this.animationFrameId);
     }
